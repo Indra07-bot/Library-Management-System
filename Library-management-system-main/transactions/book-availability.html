@@ -1,0 +1,122 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Book Availability - Library Management System</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <a href="#">Chart</a>
+      <div>Transactions</div>
+      <a href="transactions-home.html">Home</a>
+    </div>
+
+    <div class="content">
+      <div class="left-menu">
+        <a href="book-availability.html" class="active">Is book available?</a>
+        <a href="issue-book.html">Issue book</a>
+        <a href="return-book.html">Return book</a>
+        <a href="fine-payment.html">Pay Fine</a>
+      </div>
+
+      <div class="main">
+        <div class="title">Book Availability Check</div>
+
+        <div class="form-group">
+          <label for="searchBook">Search Book</label>
+          <input type="text" id="searchBook" placeholder="Enter book name to search" onkeyup="filterBooks()">
+        </div>
+
+        <table id="booksTable">
+          <thead>
+            <tr>
+              <th>Book Title</th>
+              <th>Author</th>
+              <th>Serial No</th>
+              <th>Available</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="booksTableBody">
+            <!-- Books will be populated by JavaScript -->
+          </tbody>
+        </table>
+
+        <div id="noBooksMessage" style="display: none; text-align: center; padding: 40px; color: #64748b;">
+          No books found matching your search.
+        </div>
+
+        <div class="button-bar">
+          <button onclick="goHome()">Cancel</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/app.js"></script>
+  <script>
+    let allBooks = [];
+
+    // Load and display books
+    function loadBooks() {
+      allBooks = JSON.parse(localStorage.getItem('books') || '[]');
+      displayBooks(allBooks);
+    }
+
+    // Display books in table
+    function displayBooks(books) {
+      const tbody = document.getElementById('booksTableBody');
+      const noBooksMsg = document.getElementById('noBooksMessage');
+
+      if (books.length === 0) {
+        tbody.innerHTML = '';
+        noBooksMsg.style.display = 'block';
+        return;
+      }
+
+      noBooksMsg.style.display = 'none';
+
+      tbody.innerHTML = books.map(book => `
+        <tr>
+          <td>${book.name}</td>
+          <td>${book.author}</td>
+          <td>${book.serial}</td>
+          <td>
+            <span style="color: ${book.available ? '#16a34a' : '#dc2626'}; font-weight: bold;">
+              ${book.available ? 'Available' : 'Issued'}
+            </span>
+          </td>
+          <td>
+            ${book.available ?
+              `<button onclick="selectBook('${book.name}')" style="background: #4f46e5; color: white; border: none; padding: 6px 12px; border-radius: 4px; cursor: pointer; font-size: 12px;">Select</button>` :
+              '<span style="color: #9ca3af;">Unavailable</span>'
+            }
+          </td>
+        </tr>
+      `).join('');
+    }
+
+    // Filter books based on search
+    function filterBooks() {
+      const searchTerm = document.getElementById('searchBook').value.toLowerCase();
+      const filteredBooks = allBooks.filter(book =>
+        book.name.toLowerCase().includes(searchTerm) ||
+        book.author.toLowerCase().includes(searchTerm)
+      );
+      displayBooks(filteredBooks);
+    }
+
+    // Select book for issuing
+    function selectBook(bookName) {
+      localStorage.setItem('selectedBook', bookName);
+      location.href = 'issue-book.html';
+    }
+
+    // Load books on page load
+    window.onload = loadBooks;
+  </script>
+</body>
+</html>

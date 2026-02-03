@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Fine Payment - Library Management System</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <a href="#">Chart</a>
+      <div>Transactions</div>
+      <a href="transactions-home.html">Home</a>
+    </div>
+
+    <div class="content">
+      <div class="left-menu">
+        <a href="book-availability.html">Is book available?</a>
+        <a href="issue-book.html">Issue book</a>
+        <a href="return-book.html">Return book</a>
+        <a href="fine-payment.html" class="active">Pay Fine</a>
+      </div>
+
+      <div class="main">
+        <div class="title">Fine Payment</div>
+
+        <table>
+          <tr><td>Fine Amount</td><td>₹<span id="fineAmt">0</span></td></tr>
+          <tr><td>Fine Paid</td><td><input type="checkbox" id="finePaid" style="width: auto;"></td></tr>
+        </table>
+
+        <div class="button-bar">
+          <button onclick="goHome()">Cancel</button>
+          <button onclick="payFine()">Confirm</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/app.js"></script>
+  <script>
+    // Load fine amount on page load
+    window.onload = function() {
+      const fine = localStorage.getItem("fine") || "0";
+      document.getElementById("fineAmt").innerText = fine;
+    };
+  </script>
+</body>
+</html>

@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>User Management - Library Management System</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <a href="#">Chart</a>
+      <div>Admin - User Management</div>
+      <a href="admin-home.html">Home</a>
+    </div>
+
+    <div class="title">User Management</div>
+
+    <div class="main">
+      <table>
+        <tr><td>User Type</td><td>
+          <input type="radio" name="userType" value="new" checked style="width: auto;"> New
+          <input type="radio" name="userType" value="existing" style="width: auto; margin-left: 10px;"> Existing
+        </td></tr>
+        <tr><td>Name</td><td><input type="text" id="userName" placeholder="Enter user name"></td></tr>
+        <tr><td>Role</td><td>
+          <select id="userRole">
+            <option value="">Select Role</option>
+            <option value="admin">Admin</option>
+            <option value="user">User</option>
+          </select>
+        </td></tr>
+        <tr><td>Status</td><td>
+          <select id="userStatus">
+            <option value="active">Active</option>
+            <option value="inactive">Inactive</option>
+          </select>
+        </td></tr>
+      </table>
+
+      <div class="button-bar">
+        <button onclick="location.href='maintenance.html'">Cancel</button>
+        <button onclick="saveUser()">Save User</button>
+      </div>
+
+      <div style="margin-top: 32px;">
+        <h3 style="color: #374151; margin-bottom: 16px;">Current Users</h3>
+        <div id="usersList" style="background: #f8fafc; padding: 16px; border-radius: 8px; border: 1px solid #e2e8f0;">
+          <!-- Users will be displayed here -->
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/app.js"></script>
+  <script>
+    // Simple save user function
+    function saveUser() {
+      const userData = {
+        name: document.getElementById('userName').value,
+        role: document.getElementById('userRole').value,
+        status: document.getElementById('userStatus').value,
+        id: Date.now().toString()
+      };
+
+      if (!userData.name || !userData.role) {
+        alert('Please fill in name and role');
+        return;
+      }
+
+      // Get existing users or initialize empty array
+      let users = JSON.parse(localStorage.getItem('users') || '[]');
+
+      // Add new user
+      users.push(userData);
+
+      // Save to localStorage
+      localStorage.setItem('users', JSON.stringify(users));
+
+      alert('User saved successfully!');
+      document.getElementById('userName').value = '';
+      document.getElementById('userRole').value = '';
+      document.getElementById('userStatus').value = 'active';
+      loadUsers();
+    }
+
+    // Load and display users
+    function loadUsers() {
+      const users = JSON.parse(localStorage.getItem('users') || '[]');
+      const usersList = document.getElementById('usersList');
+
+      if (users.length === 0) {
+        usersList.innerHTML = '<p>No users registered yet.</p>';
+        return;
+      }
+
+      usersList.innerHTML = `
+        <table>
+          <tr>
+            <th>Name</th>
+            <th>Role</th>
+            <th>Status</th>
+          </tr>
+          ${users.map(user => `
+            <tr>
+              <td>${user.name}</td>
+              <td>${user.role}</td>
+              <td>${user.status}</td>
+            </tr>
+          `).join('')}
+        </table>
+      `;
+    }
+
+    // Load users on page load
+    window.onload = loadUsers;
+  </script>
+</body>
+</html>

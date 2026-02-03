@@ -1,0 +1,71 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Active Issues - Library Management System</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <a href="#">Chart</a>
+      <div>Reports</div>
+      <a href="#" onclick="goHome()">Home</a>
+    </div>
+
+    <div class="title">Active Issues Report</div>
+
+    <div class="main">
+      <div id="reportContent" style="background: #f8fafc; padding: 24px; border-radius: 8px; border: 1px solid #e2e8f0;">
+        <!-- Report content will be populated by JavaScript -->
+      </div>
+
+      <div class="button-bar">
+        <button onclick="goHome()">Back to Home</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="../js/app.js"></script>
+  <script>
+    // Generate active issues report
+    window.onload = function() {
+      const issued = localStorage.getItem("issuedBook");
+      const reportContent = document.getElementById("reportContent");
+
+      if (issued) {
+        const bookData = JSON.parse(issued);
+        reportContent.innerHTML = `
+          <h3 style="color: #dc2626; margin-bottom: 16px;">Active Issue Present</h3>
+          <table style="width: 100%; background: white; border-radius: 6px; overflow: hidden;">
+            <thead>
+              <tr style="background: #f1f5f9;">
+                <th style="padding: 12px; text-align: left; border-bottom: 1px solid #e2e8f0;">Book Name</th>
+                <th style="padding: 12px; text-align: left; border-bottom: 1px solid #e2e8f0;">Issue Date</th>
+                <th style="padding: 12px; text-align: left; border-bottom: 1px solid #e2e8f0;">Expected Return</th>
+                <th style="padding: 12px; text-align: left; border-bottom: 1px solid #e2e8f0;">Status</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td style="padding: 12px; border-bottom: 1px solid #e2e8f0;">${bookData.book}</td>
+                <td style="padding: 12px; border-bottom: 1px solid #e2e8f0;">${bookData.issueDate}</td>
+                <td style="padding: 12px; border-bottom: 1px solid #e2e8f0;">${bookData.returnDate}</td>
+                <td style="padding: 12px; border-bottom: 1px solid #e2e8f0;">
+                  <span style="background: #fef3c7; color: #92400e; padding: 4px 8px; border-radius: 4px; font-size: 12px;">Active</span>
+                </td>
+              </tr>
+            </tbody>
+          </table>
+        `;
+      } else {
+        reportContent.innerHTML = `
+          <h3 style="color: #16a34a; margin-bottom: 16px;">No Active Issues</h3>
+          <p style="color: #64748b;">There are currently no books issued in the system.</p>
+        `;
+      }
+    };
+  </script>
+</body>
+</html>

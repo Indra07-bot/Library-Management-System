@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Library Management System - Login</title>
+  <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+  <div class="login-container">
+    <h1 class="login-title">Library Management System</h1>
+
+    <table>
+      <tr><td>User ID</td><td><input type="text" id="userId" value="user"></td></tr>
+      <tr><td>Password</td><td><input type="password" id="password" value="user"></td></tr>
+    </table>
+
+    <div class="button-bar">
+      <button onclick="location.reload()">Cancel</button>
+      <button onclick="login('user')">Login as User</button>
+      <button onclick="login('admin')">Login as Admin</button>
+    </div>
+  </div>
+
+  <script src="js/app.js"></script>
+</body>
+</html>

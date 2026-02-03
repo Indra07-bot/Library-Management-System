@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Issue Book - Library Management System</title>
+  <link rel="stylesheet" href="../css/style.css">
+</head>
+<body>
+  <div class="container">
+    <div class="header">
+      <a href="#">Chart</a>
+      <div>Transactions</div>
+      <a href="transactions-home.html">Home</a>
+    </div>
+
+    <div class="content">
+      <div class="left-menu">
+        <a href="book-availability.html">Is book available?</a>
+        <a href="issue-book.html" class="active">Issue book</a>
+        <a href="return-book.html">Return book</a>
+        <a href="fine-payment.html">Pay Fine</a>
+      </div>
+
+  <div class="main">
+    <div class="title">Issue Book</div>
+
+    <table>
+      <tr><td>Book Name</td><td><input type="text" id="bookName" oninput="updateAuthor()"></td></tr>
+      <tr><td>Author</td><td><input type="text" id="author" readonly></td></tr>
+      <tr><td>Issue Date</td><td><input type="date" id="issueDate" onchange="updateReturnDate()"></td></tr>
+      <tr><td>Return Date</td><td><input type="date" id="returnDate" readonly></td></tr>
+      <tr><td>Remarks</td><td><textarea id="remarks"></textarea></td></tr>
+    </table>
+
+    <div class="button-bar">
+      <button onclick="goHome()">Cancel</button>
+      <button onclick="issueBook()">Confirm</button>
+    </div>
+  </div>
+    </div>
+  </div>
+
+  <script src="../js/app.js"></script>
+  <script>
+    // Pre-fill book name if selected from availability page
+    window.onload = function() {
+      const selectedBook = localStorage.getItem('selectedBook');
+      if (selectedBook) {
+        document.getElementById('bookName').value = selectedBook;
+        updateAuthor();
+        localStorage.removeItem('selectedBook'); // Clear selection
+      }
+    };
+  </script>
+</body>
+</html>
